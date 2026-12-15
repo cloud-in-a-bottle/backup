@@ -23,11 +23,11 @@ jobs:
       - name: Install dependencies
         run: uv sync --frozen --group dev
 
-      - name: Install restic 0.19.1
+      - name: Install restic 0.20.0
         run: |
-          curl --fail --location --retry 3 -o "$RUNNER_TEMP/restic.bz2" https://github.com/restic/restic/releases/download/v0.19.1/restic_0.19.1_linux_amd64.bz2
-          curl --fail --location --retry 3 -o "$RUNNER_TEMP/restic-checksums" https://github.com/restic/restic/releases/download/v0.19.1/SHA256SUMS
-          EXPECTED=$(awk '$2 == "restic_0.19.1_linux_amd64.bz2" {print $1}' "$RUNNER_TEMP/restic-checksums")
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/restic.bz2" https://github.com/restic/restic/releases/download/v0.20.0/restic_0.20.0_linux_amd64.bz2
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/restic-checksums" https://github.com/restic/restic/releases/download/v0.20.0/SHA256SUMS
+          EXPECTED=$(awk '$2 == "restic_0.20.0_linux_amd64.bz2" {print $1}' "$RUNNER_TEMP/restic-checksums")
           test -n "$EXPECTED"
           echo "$EXPECTED  $RUNNER_TEMP/restic.bz2" | sha256sum --check
           bunzip2 "$RUNNER_TEMP/restic.bz2"
