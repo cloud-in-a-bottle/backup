@@ -276,7 +276,7 @@ Every restic invocation is logged (the command on start, exit code and elapsed t
 
 ## Running tests
 
-Install restic 0.19.1 on `PATH` (also pinned in the production image), then install the locked development dependencies and matching Chromium:
+Install restic 0.20.0 on `PATH` (also pinned in the production image), then install the locked development dependencies and matching Chromium:
 
 ```sh
 uv sync --frozen --group dev
